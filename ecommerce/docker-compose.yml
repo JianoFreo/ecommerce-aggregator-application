@@ -1,0 +1,56 @@
+version: '3.9'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    command: pnpm --filter @meta-ecommerce/backend start
+    environment:
+      - PORT=4000
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/meta
+      - CACHE_TTL_MS=30000
+    depends_on:
+      - postgres
+      - redis
+    ports:
+      - '4000:4000'
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    environment:
+      - NEXT_PUBLIC_API_BASE=http://backend:4000/api
+    depends_on:
+      - backend
+    ports:
+      - '3000:3000'
+
+  postgres:
+    image: postgres:15
+    restart: always
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_DB: meta
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    restart: always
+    ports:
+      - '6379:6379'
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.4
+    ports:
+      - '7700:7700'
+    environment:
+      MEILI_NO_ANALYTICS: 'true'
+
+volumes:
+  pgdata: {}

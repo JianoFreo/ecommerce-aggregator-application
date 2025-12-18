@@ -1,0 +1,10 @@
+node_modules
+pnpm-lock.yaml
+dist
+build
+coverage
+.next
+.env
+.env.local
+.DS_Store
+.vscode

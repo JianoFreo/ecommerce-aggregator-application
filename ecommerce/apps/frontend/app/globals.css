@@ -1,0 +1,22 @@
+:root {
+  --brand-ink: #0f172a;
+  --brand-ink-soft: #1e293b;
+  --brand-sand: #f6f2ec;
+  --brand-coral: #ff6f5e;
+  --brand-mint: #1dd3b0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, #ffffff 0%, #f6f2ec 100%);
+  color: var(--brand-ink);
+}
+
+main {
+  min-height: 100vh;
+}
