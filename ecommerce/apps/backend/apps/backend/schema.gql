@@ -1,0 +1,33 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type MoneyModel {
+  amount: Float!
+  currency: String!
+}
+
+type OfferModel {
+  id: String!
+  productId: String!
+  title: String!
+  url: String!
+  price: MoneyModel!
+  score: Float
+  source: String!
+}
+
+type ProductModel {
+  id: String!
+  title: String!
+  description: String
+  category: String!
+  tags: [String!]!
+  heroImage: String
+  offers: [OfferModel!]
+}
+
+type Query {
+  products(q: String): [ProductModel!]!
+  product(id: String!): ProductModel
+}
