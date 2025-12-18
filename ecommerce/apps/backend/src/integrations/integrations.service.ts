@@ -56,19 +56,18 @@ export class IntegrationsService {
       return filters.sources.includes(offer.source);
     };
 
-    const results = this.catalog
-      .map((product) => {
-        const offers = product.offers.filter((offer) => sourceOk(offer) && priceOk(offer));
-        if (!offers.length) return null;
+    const results: Product[] = [];
 
-        const bestOfferId = this.pickBestOfferId(offers);
-        return { ...product, offers, bestOfferId };
-      })
-      .filter((product): product is Product => {
-        if (!product) return false;
-        return matchesText(product) && matchesCategory(product);
-      })
-      .slice(0, limit);
+    for (const product of this.catalog) {
+      const offers = product.offers.filter((offer) => sourceOk(offer) && priceOk(offer));
+      if (!offers.length) continue;
+
+      const candidate: Product = { ...product, offers, bestOfferId: this.pickBestOfferId(offers) };
+      if (!matchesText(candidate) || !matchesCategory(candidate)) continue;
+
+      results.push(candidate);
+      if (results.length >= limit) break;
+    }
 
     return results;
   }
